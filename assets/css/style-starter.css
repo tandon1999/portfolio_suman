@@ -15170,11 +15170,11 @@ nav ul li a:hover {
 }
 
 .profile-hero-visual {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
+    position: relative;
+    display: inline-block;
     max-width: 100%;
+    padding-right: 126px;
+    padding-bottom: 96px;
 }
 
 .profile-avatar-wrap {
@@ -15220,15 +15220,15 @@ nav ul li a:hover {
 }
 
 .profile-badges-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
 .profile-float-badge {
-    width: 64px;
-    height: 64px;
+    position: absolute;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, #2b2e33 0%, #141619 80%);
     border: 2px solid var(--border-color);
@@ -15242,6 +15242,7 @@ nav ul li a:hover {
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.14);
     animation: floatBadge 4.2s ease-in-out infinite;
     user-select: none;
+    pointer-events: auto;
 }
 
 .profile-float-badge .pin-title {
@@ -15281,14 +15282,20 @@ nav ul li a:hover {
 }
 
 .profile-float-badge.badge-fullstack {
+    top: 182px;
+    left: 375px;
     animation-delay: 0s;
 }
 
 .profile-float-badge.badge-eatcode {
+    top: 277px;
+    left: 332px;
     animation-delay: 1.2s;
 }
 
 .profile-float-badge.badge-bug {
+    top: 346px;
+    left: 255px;
     animation-delay: 2.4s;
 }
 
@@ -15309,8 +15316,8 @@ nav ul li a:hover {
 
 @media only screen and (max-width: 576px) {
     .profile-hero-visual {
-        flex-direction: column;
-        gap: 16px;
+        padding-right: 94px;
+        padding-bottom: 74px;
     }
 
     .profile-avatar-wrap {
@@ -15326,16 +15333,24 @@ nav ul li a:hover {
         font-size: 17px;
     }
 
-    .profile-badges-stack {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
+    .profile-float-badge {
+        width: 46px;
+        height: 46px;
     }
 
-    .profile-float-badge {
-        width: 52px;
-        height: 52px;
+    .profile-float-badge.badge-fullstack {
+        top: 136px;
+        left: 282px;
+    }
+
+    .profile-float-badge.badge-eatcode {
+        top: 208px;
+        left: 250px;
+    }
+
+    .profile-float-badge.badge-bug {
+        top: 260px;
+        left: 192px;
     }
 
     .profile-float-badge .pin-title,
