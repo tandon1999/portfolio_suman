@@ -123,3 +123,34 @@ content:
         label: Leo Messi Badge Photo
         type: image
         required: false
+
+  - name: social_links
+    label: Social Links
+    type: file
+    path: data/social.json
+    format: json
+    fields:
+      - name: facebook
+        label: Facebook URL
+        type: string
+        required: false
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+        required: false
+      - name: instagram
+        label: Instagram URL
+        type: string
+        required: false
+      - name: twitter
+        label: Twitter / X URL
+        type: string
+        required: false
+      - name: github
+        label: GitHub URL
+        type: string
+        required: false
+      - name: whatsapp
+        label: WhatsApp URL
+        type: string
+        required: false

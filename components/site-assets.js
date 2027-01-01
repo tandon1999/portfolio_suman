@@ -54,6 +54,41 @@
     }
   }
 
+  function applySocialLinks(social) {
+    if (!social || typeof social !== "object") return;
+
+    var iconMap = {
+      facebook: "fa-facebook-official",
+      linkedin: "fa-linkedin-square",
+      instagram: "fa-instagram",
+      twitter: "fa-twitter",
+      github: "fa-github",
+      whatsapp: "fa-whatsapp",
+    };
+
+    Object.keys(iconMap).forEach(function (key) {
+      var url = typeof social[key] === "string" ? social[key].trim() : "";
+      var icons = document.querySelectorAll("ul.social li a ." + iconMap[key]);
+      icons.forEach(function (icon) {
+        var link = icon.closest("a");
+        var item = icon.closest("li");
+        if (!link || !item) return;
+
+        if (url) {
+          link.setAttribute("href", url);
+          item.style.display = "";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    });
+
+    if (typeof social.instagram === "string" && social.instagram.trim()) {
+      var footerLink = document.querySelector(".footer-left a");
+      if (footerLink) footerLink.setAttribute("href", social.instagram.trim());
+    }
+  }
+
   fetch("data/assets.json")
     .then(function (r) {
       if (!r.ok) throw new Error("Failed to load assets.json");
@@ -62,5 +97,15 @@
     .then(applyAssets)
     .catch(function (err) {
       console.error("Error loading site assets:", err);
+    });
+
+  fetch("data/social.json")
+    .then(function (r) {
+      if (!r.ok) throw new Error("Failed to load social.json");
+      return r.json();
+    })
+    .then(applySocialLinks)
+    .catch(function (err) {
+      console.error("Error loading social links:", err);
     });
 })();
