@@ -15670,6 +15670,7 @@ span.cursor {
     position: relative;
     display: flex;
     flex-direction: column;
+    touch-action: pan-y;
 }
 
 .w3l-services #myCarousel .carousel-inner {
@@ -15681,18 +15682,28 @@ span.cursor {
 
 .w3l-services #myCarousel .carousel-item {
     transform-style: flat;
-    transition: transform 0.5s ease-in-out;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .w3l-services #myCarousel .carousel-item:hover {
     box-shadow: none;
 }
 
+.w3l-services #myCarousel .carousel-item-next:not(.carousel-item-left),
+.w3l-services #myCarousel .active.carousel-item-right {
+    transform: translateX(100%);
+}
+
+.w3l-services #myCarousel .carousel-item-prev:not(.carousel-item-right),
+.w3l-services #myCarousel .active.carousel-item-left {
+    transform: translateX(-100%);
+}
+
+.w3l-services #myCarousel .carousel-item-next.carousel-item-left,
+.w3l-services #myCarousel .carousel-item-prev.carousel-item-right,
 .w3l-services #myCarousel .carousel-item-next.active,
-.w3l-services #myCarousel .carousel-item-prev.active,
-.w3l-services #myCarousel .carousel-item-next,
-.w3l-services #myCarousel .carousel-item-prev {
-    transform: none;
+.w3l-services #myCarousel .carousel-item-prev.active {
+    transform: translateX(0);
 }
 
 .w3l-services #myCarousel .item {

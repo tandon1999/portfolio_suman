@@ -75,9 +75,41 @@
       </section>
     `;
 
-    // Initialize Bootstrap carousel if jQuery + Bootstrap are already loaded
+    // Initialize Bootstrap carousel and mobile touch swipe
     if (window.jQuery && window.jQuery.fn && window.jQuery.fn.carousel) {
       window.jQuery("#myCarousel").carousel();
+    }
+
+    const carousel = container.querySelector("#myCarousel");
+    if (carousel) {
+      let startX = 0;
+      let startY = 0;
+
+      carousel.addEventListener(
+        "touchstart",
+        function (e) {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      carousel.addEventListener(
+        "touchend",
+        function (e) {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.carousel) {
+              window.jQuery("#myCarousel").carousel(dx < 0 ? "next" : "prev");
+            }
+          }
+        },
+        { passive: true }
+      );
     }
   }
 
