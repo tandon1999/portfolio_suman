@@ -34,14 +34,6 @@ content:
             label: Read More URL
             type: string
             required: true
-          - name: reactId
-            label: Reaction ID
-            type: number
-            default: 1
-          - name: extraBreak
-            label: Extra Spacing Before Buttons
-            type: boolean
-            default: false
 
   - name: achievements
     label: Achievements

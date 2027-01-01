@@ -12,7 +12,6 @@
     const slidesHtml = projects
       .map((project, index) => {
         const targetAttr = project.target ? ` target="${project.target}"` : "";
-        const spacing = project.extraBreak ? "<br /><br />" : "";
         return `
           <div class="carousel-item${index === 0 ? " active" : ""}">
             <div class="col-lg-6 item">
@@ -26,21 +25,7 @@
                     <a href="${project.url}"${targetAttr}>${project.title}</a>
                   </h4>
                   <p>${project.description}</p>
-                  <a href="${project.readMoreUrl}" class="read" target="blank">Read more</a>${spacing}
-                  <div class="react-button">
-                    <button class="like-button" onclick="likeProject(${project.reactId})">
-                      <span class="like-icon">
-                        <i class="fa fa-thumbs-up thumb-up"></i>
-                      </span>
-                      <span class="like-count" id="project-${project.reactId}-likes"></span>
-                    </button>
-                    <button class="love-button" onclick="loveProject(${project.reactId})">
-                      <span class="love-icon">
-                        <i class="fa fa-heart heart"></i>
-                      </span>
-                      <span class="love-count" id="project-${project.reactId}-loves"></span>
-                    </button>
-                  </div>
+                  <a href="${project.readMoreUrl}" class="read" target="blank">Read more</a>
                 </div>
               </div>
             </div>
@@ -99,14 +84,6 @@
   function initProjectsSection(containerId) {
     const container = document.getElementById(containerId);
     if (!container) return;
-
-    // Event delegation for like/love buttons rendered asynchronously
-    container.addEventListener("click", function (event) {
-      const button = event.target.closest(".like-button, .love-button");
-      if (button) {
-        button.classList.toggle("liked");
-      }
-    });
 
     fetch("data/projects.json")
       .then(function (response) {
