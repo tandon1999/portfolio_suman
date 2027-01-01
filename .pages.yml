@@ -119,3 +119,7 @@ content:
         label: CV (PDF)
         type: file
         required: true
+      - name: messiPhoto
+        label: Leo Messi Badge Photo
+        type: image
+        required: false

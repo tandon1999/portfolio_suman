@@ -41,6 +41,17 @@
       var cvLink = document.querySelector(".w3l-aboutblock1 .my-social a.btn");
       if (cvLink) cvLink.setAttribute("href", normalizePath(assets.cv));
     }
+
+    if (assets.messiPhoto) {
+      var messiImg = document.querySelector(".badge-messi .pin-avatar-img");
+      if (messiImg) {
+        var isExternal = /^https?:\/\//i.test(assets.messiPhoto);
+        messiImg.setAttribute(
+          "src",
+          isExternal ? assets.messiPhoto : normalizePath(assets.messiPhoto)
+        );
+      }
+    }
   }
 
   fetch("data/assets.json")

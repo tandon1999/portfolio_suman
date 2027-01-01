@@ -15358,6 +15358,146 @@ nav ul li a:hover {
     top: 406px;
     left: 23px;
     animation-delay: 2.1s;
+    padding: 2px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.profile-float-badge.badge-messi.is-celebrating {
+    animation: messiBadgePulse 0.6s ease-out;
+}
+
+.profile-float-badge .pin-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    display: block;
+}
+
+@keyframes messiBadgePulse {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.22); box-shadow: 0 0 20px rgba(250, 204, 21, 0.7); }
+    100% { transform: scale(1); }
+}
+
+.messi-celebration-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 12, 16, 0.58);
+    backdrop-filter: blur(4px);
+    animation: messiOverlayIn 0.25s ease-out forwards;
+    padding: 20px;
+}
+
+.messi-celebration-overlay.is-hiding {
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.messi-celebration-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.messi-confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.messi-confetti-piece {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: messiConfettiBurst 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.messi-celebration-card {
+    position: relative;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 85%);
+    border: 2px solid rgba(116, 172, 223, 0.65);
+    border-radius: 22px;
+    padding: 22px 28px 18px;
+    text-align: center;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 28px rgba(116, 172, 223, 0.25);
+    animation: messiCardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.messi-stars {
+    color: #facc15;
+    font-size: 14px;
+    letter-spacing: 6px;
+    margin-bottom: 6px;
+}
+
+.messi-pose-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.messi-pose-svg .messi-arm-left,
+.messi-pose-svg .messi-arm-right {
+    animation: messiArmsLift 0.8s ease-out forwards;
+    transform-origin: center bottom;
+}
+
+.messi-pose-svg .messi-halo {
+    animation: messiHaloPulse 1.4s ease-in-out infinite;
+}
+
+.messi-celebration-title {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #f8fafc;
+}
+
+.messi-celebration-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #74acdf;
+    margin-top: 2px;
+}
+
+@keyframes messiOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes messiCardPop {
+    0% { opacity: 0; transform: scale(0.65) translateY(24px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes messiArmsLift {
+    0% { transform: translateY(10px) scaleY(0.92); opacity: 0.7; }
+    60% { transform: translateY(-3px) scaleY(1.03); opacity: 1; }
+    100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+@keyframes messiHaloPulse {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes messiConfettiBurst {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(0.7); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1); }
 }
 
 @keyframes floatBadge {
