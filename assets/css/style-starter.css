@@ -15710,7 +15710,7 @@ span.cursor {
 }
 
 .w3l-services #myCarousel .box-wrap {
-    min-height: 310px;
+    height: 430px;
     padding: 36px 32px;
     margin-bottom: 0;
     border-radius: var(--border-radius);
@@ -15719,12 +15719,16 @@ span.cursor {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 .w3l-services #myCarousel .box-wrap p {
     text-align: justify;
     line-height: 1.65;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
 }
 
 .w3l-services #myCarousel .box-wrap .react-button {
@@ -15819,7 +15823,7 @@ span.cursor {
 
 @media only screen and (max-width: 576px) {
     .w3l-services #myCarousel .box-wrap {
-        min-height: 0;
+        height: 400px;
         padding: 26px 20px;
     }
 
