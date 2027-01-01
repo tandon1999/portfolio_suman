@@ -15357,19 +15357,27 @@ nav ul li a:hover {
 .profile-float-badge.badge-messi {
     top: 406px;
     left: 23px;
+    width: 60px;
+    height: 60px;
     animation-delay: 2.1s;
     padding: 2px;
     overflow: hidden;
     cursor: pointer;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
 }
 
 .profile-float-badge.badge-messi.is-celebrating {
     animation: messiBadgePulse 0.6s ease-out;
 }
 
+.w3l-banner .profile-float-badge .pin-avatar-img,
 .profile-float-badge .pin-avatar-img {
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: cover;
     object-position: center top;
     border-radius: 50%;
@@ -15542,66 +15550,66 @@ nav ul li a:hover {
 
 @media only screen and (max-width: 576px) {
     .profile-hero-visual {
-        padding-right: 92px;
-        padding-bottom: 92px;
+        padding-right: 78px;
+        padding-bottom: 78px;
     }
 
     .profile-avatar-wrap {
-        width: 275px;
-        height: 275px;
+        width: 230px;
+        height: 230px;
     }
 
     .profile-coding-badge {
-        right: 10px;
-        bottom: 10px;
-        width: 44px;
-        height: 44px;
-        font-size: 17px;
+        right: 8px;
+        bottom: 8px;
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
     }
 
     .profile-float-badge {
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
     }
 
     .profile-float-badge.badge-github {
-        top: 9px;
-        left: 272px;
+        top: 46px;
+        left: 237px;
     }
 
     .profile-float-badge.badge-engineer {
-        top: 75px;
-        left: 300px;
+        top: 109px;
+        left: 243px;
     }
 
     .profile-float-badge.badge-fullstack {
-        top: 147px;
-        left: 301px;
+        top: 164px;
+        left: 226px;
     }
 
     .profile-float-badge.badge-eatcode {
-        top: 220px;
-        left: 272px;
+        top: 205px;
+        left: 194px;
     }
 
     .profile-float-badge.badge-bug {
-        top: 272px;
-        left: 220px;
+        top: 233px;
+        left: 150px;
     }
 
     .profile-float-badge.badge-terminal {
-        top: 300px;
-        left: 154px;
+        top: 244px;
+        left: 98px;
     }
 
     .profile-float-badge.badge-dev {
-        top: 301px;
-        left: 82px;
+        top: 237px;
+        left: 46px;
     }
 
     .profile-float-badge.badge-messi {
-        top: 275px;
-        left: 14px;
+        top: 212px;
+        left: 0px;
     }
 
     .profile-float-badge .pin-title,
