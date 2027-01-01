@@ -15174,7 +15174,7 @@ nav ul li a:hover {
     display: inline-block;
     max-width: 100%;
     padding-right: 136px;
-    padding-bottom: 108px;
+    padding-bottom: 118px;
 }
 
 .profile-avatar-wrap {
@@ -15281,22 +15281,83 @@ nav ul li a:hover {
     color: #fb923c;
 }
 
-.profile-float-badge.badge-fullstack {
-    top: 228px;
+.profile-float-badge .pin-icon-cyan {
+    font-size: 17px;
+    margin-bottom: 3px;
+    color: #38bdf8;
+}
+
+.profile-float-badge .pin-icon-purple {
+    font-size: 17px;
+    margin-bottom: 3px;
+    color: #a78bfa;
+}
+
+.profile-float-badge .pin-icon-rose {
+    font-size: 17px;
+    margin-bottom: 3px;
+    color: #f472b6;
+}
+
+.profile-float-badge .pin-icon-github {
+    font-size: 19px;
+    margin-bottom: 2px;
+    color: #f8fafc;
+}
+
+.profile-float-badge .pin-icon-gold {
+    font-size: 18px;
+    margin-bottom: 3px;
+    color: #facc15;
+}
+
+.profile-float-badge.badge-github {
+    top: 15px;
+    left: 400px;
+    animation-delay: 1.5s;
+    text-decoration: none;
+}
+
+.profile-float-badge.badge-engineer {
+    top: 112px;
     left: 442px;
+    animation-delay: 0.6s;
+}
+
+.profile-float-badge.badge-fullstack {
+    top: 218px;
+    left: 444px;
     animation-delay: 0s;
 }
 
 .profile-float-badge.badge-eatcode {
-    top: 334px;
-    left: 396px;
+    top: 325px;
+    left: 400px;
     animation-delay: 1.2s;
 }
 
 .profile-float-badge.badge-bug {
-    top: 410px;
-    left: 310px;
+    top: 400px;
+    left: 325px;
     animation-delay: 2.4s;
+}
+
+.profile-float-badge.badge-terminal {
+    top: 442px;
+    left: 228px;
+    animation-delay: 1.8s;
+}
+
+.profile-float-badge.badge-dev {
+    top: 444px;
+    left: 122px;
+    animation-delay: 3s;
+}
+
+.profile-float-badge.badge-messi {
+    top: 406px;
+    left: 23px;
+    animation-delay: 2.1s;
 }
 
 @keyframes floatBadge {
@@ -15317,7 +15378,7 @@ nav ul li a:hover {
 @media only screen and (max-width: 576px) {
     .profile-hero-visual {
         padding-right: 92px;
-        padding-bottom: 82px;
+        padding-bottom: 92px;
     }
 
     .profile-avatar-wrap {
@@ -15338,19 +15399,44 @@ nav ul li a:hover {
         height: 46px;
     }
 
-    .profile-float-badge.badge-fullstack {
-        top: 154px;
+    .profile-float-badge.badge-github {
+        top: 9px;
+        left: 272px;
+    }
+
+    .profile-float-badge.badge-engineer {
+        top: 75px;
         left: 300px;
     }
 
+    .profile-float-badge.badge-fullstack {
+        top: 147px;
+        left: 301px;
+    }
+
     .profile-float-badge.badge-eatcode {
-        top: 226px;
-        left: 268px;
+        top: 220px;
+        left: 272px;
     }
 
     .profile-float-badge.badge-bug {
-        top: 279px;
-        left: 209px;
+        top: 272px;
+        left: 220px;
+    }
+
+    .profile-float-badge.badge-terminal {
+        top: 300px;
+        left: 154px;
+    }
+
+    .profile-float-badge.badge-dev {
+        top: 301px;
+        left: 82px;
+    }
+
+    .profile-float-badge.badge-messi {
+        top: 275px;
+        left: 14px;
     }
 
     .profile-float-badge .pin-title,
