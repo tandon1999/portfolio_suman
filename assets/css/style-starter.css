@@ -15522,7 +15522,7 @@ span.cursor {
 .w3l-footer #movetop {
     display: none;
     position: fixed;
-    bottom: 40px;
+    bottom: 14px;
     right: 15px;
     z-index: 99;
     font-size: 22px;
