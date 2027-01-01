@@ -1,13 +1,77 @@
 (function () {
+  var CELEBRATIONS = [
+    {
+      title: "WORLD CUP 2022",
+      subtitle: "Argentina Champion",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg?width=600",
+    },
+    {
+      title: "ARGENTINA VS MEXICO",
+      subtitle: "Qatar 2022 Celebration",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_-_ARG_vs_MEX_-_FIFA_World_Cup_2022.jpg?width=600",
+    },
+    {
+      title: "WORLD CUP 2018",
+      subtitle: "Goal Celebration vs Nigeria",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_in_2018.jpg?width=600",
+    },
+    {
+      title: "QATAR 2022 • #10",
+      subtitle: "La Albiceleste Captain",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg?width=600",
+    },
+    {
+      title: "FC BARCELONA • 10",
+      subtitle: "UEFA Super Cup",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/2015_UEFA_Super_Cup_64_crop.jpg?width=600",
+    },
+  ];
+
+  var shuffledQueue = [];
+  var lastIndex = -1;
+
+  function refillQueue() {
+    var indices = CELEBRATIONS.map(function (_, i) {
+      return i;
+    });
+    for (var i = indices.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
+    // Avoid repeating the same celebration back-to-back across reshuffles
+    if (indices.length > 1 && indices[0] === lastIndex) {
+      var swap = indices[0];
+      indices[0] = indices[1];
+      indices[1] = swap;
+    }
+    shuffledQueue = indices;
+  }
+
+  function nextCelebration() {
+    if (!shuffledQueue.length) {
+      refillQueue();
+    }
+    var idx = shuffledQueue.shift();
+    lastIndex = idx;
+    return CELEBRATIONS[idx];
+  }
+
   function spawnConfetti(container) {
     var colors = ["#74ACDF", "#FFFFFF", "#FACC15", "#38BDF8", "#FDE047"];
-    var count = 26;
+    var count = 28;
 
     for (var i = 0; i < count; i++) {
       var piece = document.createElement("span");
       piece.className = "messi-confetti-piece";
       var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
-      var distance = 80 + Math.random() * 110;
+      var distance = 90 + Math.random() * 120;
       var tx = Math.cos(angle) * distance;
       var ty = Math.sin(angle) * distance - 20;
       var rot = Math.round(Math.random() * 360) + "deg";
@@ -28,6 +92,8 @@
       existing.remove();
     }
 
+    var item = nextCelebration();
+
     var overlay = document.createElement("div");
     overlay.id = "messi-celebration-overlay";
     overlay.className = "messi-celebration-overlay";
@@ -43,41 +109,20 @@
       '      <span class="fa fa-star"></span>' +
       '      <span class="fa fa-star"></span>' +
       "    </div>" +
-      '    <div class="messi-pose-wrap">' +
-      '      <svg class="messi-pose-svg" viewBox="0 0 140 160" width="120" height="136" aria-hidden="true">' +
-      '        <defs>' +
-      '          <linearGradient id="argJersey" x1="0" y1="0" x2="1" y2="0">' +
-      '            <stop offset="0%" stop-color="#74ACDF"/>' +
-      '            <stop offset="33%" stop-color="#FFFFFF"/>' +
-      '            <stop offset="66%" stop-color="#74ACDF"/>' +
-      '            <stop offset="100%" stop-color="#FFFFFF"/>' +
-      "          </linearGradient>" +
-      "        </defs>" +
-      "        <!-- Halo glow -->" +
-      '        <circle cx="70" cy="46" r="24" fill="rgba(250, 204, 21, 0.16)" class="messi-halo"/>' +
-      "        <!-- Left arm pointing to the sky -->" +
-      '        <g class="messi-arm-left">' +
-      '          <path d="M50 74 L30 34 L28 14" stroke="#F1C27D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-      '          <circle cx="28" cy="11" r="3.5" fill="#FACC15"/>' +
-      "        </g>" +
-      "        <!-- Right arm pointing to the sky -->" +
-      '        <g class="messi-arm-right">' +
-      '          <path d="M90 74 L110 34 L112 14" stroke="#F1C27D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-      '          <circle cx="112" cy="11" r="3.5" fill="#FACC15"/>' +
-      "        </g>" +
-      "        <!-- Torso / Argentina #10 jersey -->" +
-      '        <path d="M48 68 L92 68 L88 122 L52 122 Z" rx="8" fill="url(#argJersey)" stroke="#1e293b" stroke-width="2"/>' +
-      '        <text x="70" y="102" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a" font-family="sans-serif">10</text>' +
-      "        <!-- Shorts -->" +
-      '        <path d="M52 122 L88 122 L92 146 L73 146 L70 132 L67 146 L48 146 Z" fill="#0f172a"/>' +
-      "        <!-- Head looking up -->" +
-      '        <circle cx="70" cy="48" r="14" fill="#F1C27D"/>' +
-      '        <path d="M56 45 C57 32, 83 32, 84 45 C80 40, 60 40, 56 45 Z" fill="#292524"/>' +
-      '        <path d="M58 53 C62 63, 78 63, 82 53" stroke="#292524" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-      "      </svg>" +
+      '    <div class="messi-photo-frame">' +
+      '      <img src="' +
+      item.image +
+      '" alt="' +
+      item.title +
+      '" class="messi-real-photo" />' +
       "    </div>" +
-      '    <div class="messi-celebration-title">LEO MESSI • 10</div>' +
-      '    <div class="messi-celebration-sub">Pointing to the Sky</div>' +
+      '    <div class="messi-celebration-title">' +
+      item.title +
+      "</div>" +
+      '    <div class="messi-celebration-sub">' +
+      item.subtitle +
+      "</div>" +
+      '    <div class="messi-celebration-hint">Tap to close</div>' +
       "  </div>" +
       "</div>";
 
@@ -89,7 +134,7 @@
       setTimeout(function () {
         if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       }, 300);
-    }, 2800);
+    }, 3200);
 
     overlay.addEventListener("click", function () {
       clearTimeout(timer);
