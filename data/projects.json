@@ -1,9 +1,10 @@
 {
   "items": [
     {
-      "number": "11",
+      "number": "01",
       "title": "Fake production Identification System Using Blockchain",
       "url": "https://github.com/tandon1999/Fake-Production-Identification-Using-Blockchain",
+      "target": "_blank",
       "description": "Blockchain-based system combats counterfeiting by securely storing production data, enabling consumers to easily verify product authenticity and origin.",
       "readMoreUrl": "https://drive.google.com/file/d/1omsZWREyv74bVYRtK5NklK9XIZNpg_jo/view?usp=sharing"
     },
