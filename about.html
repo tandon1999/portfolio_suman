@@ -13,7 +13,7 @@
 
     <!-- Template CSS -->
     <link rel="stylesheet" href="assets/css/style-starter.css">
-    <link rel="shortcut icon" href="assets/images/logo-1.png">
+    <link rel="shortcut icon" href="assets/images/Logo.png">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
                 </a>
                  if logo is image enable this    -->
                 <a class="navbar-brand" href="index.html">
-                    <img src="assets/images/logo-1.png" alt="Your logo" title="Your logo"
+                    <img src="assets/images/Logo.png" alt="Your logo" title="Your logo"
                         style="height:95px; margin-top: -20px;" />
                 </a>
                 <button class="navbar-toggler  collapsed bg-gradient" type="button" data-toggle="collapse"
@@ -110,7 +110,7 @@
                 <div class="row">
                     <div class="col-lg-4">
                         <div class="position-relative">
-                            <img src="assets/images/About_Image.jpeg" alt="Suman Tandan" class="img-fluid full-width">
+                            <img src="assets/images/About_Photo.jpeg" alt="Suman Tandan" class="img-fluid full-width">
                         </div>
                     </div>
                     <div class="col-lg-8 mt-lg-0 mt-5">
@@ -133,7 +133,7 @@
                                 <p>Suman Tandan</p>
                             </div>
                             <div class="single-info"><span>Age:</span>
-                                <p>23 years</p>
+                                <p id="age"></p>
                             </div>
                             <div class="single-info"><span>From:</span>
                                 <p>Lumbini, Nepal</p> <img src="assets/images/flag1-removebg-preview.png" class="flag"
@@ -145,7 +145,7 @@
                             </div>
                         </div>
                         <div class="my-social mt-lg-5 mt-4">
-                            <div> <a href="SumanTandan_Resume.pdf" class="btn btn-style btn-primary"
+                            <div> <a href="assets/images/Suman_CV.pdf" class="btn btn-style btn-primary"
                                     target="blank">Download CV <i class="fa fa-file"></i></a></div>
                             <ul class="social m-0 p-0">
                                 <li><a href="https://www.facebook.com/suman.tandan.1999/" target="blank"><span
@@ -758,7 +758,22 @@
     <!-- bootstrap js -->
     <script src="assets/js/bootstrap.min.js"></script>
 
-
+    <!-- dynamic age calculation -->
+    <script>
+        (function () {
+            var dob = new Date(1999, 5, 6); // June 6, 1999 (month is 0-indexed)
+            var today = new Date();
+            var age = today.getFullYear() - dob.getFullYear();
+            var monthDiff = today.getMonth() - dob.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            var ageEl = document.getElementById("age");
+            if (ageEl) {
+                ageEl.textContent = age + " years";
+            }
+        })();
+    </script>
 
 </body>
 
