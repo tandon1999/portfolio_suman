@@ -1,0 +1,77 @@
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    format: json
+    fields:
+      - name: items
+        label: Project List
+        type: object
+        list: true
+        fields:
+          - name: number
+            label: Number (e.g. 01)
+            type: string
+            required: true
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: url
+            label: Project / Repo URL
+            type: string
+            required: true
+          - name: target
+            label: Link Target (_blank or empty)
+            type: string
+            default: "_blank"
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: readMoreUrl
+            label: Read More URL
+            type: string
+            required: true
+          - name: reactId
+            label: Reaction ID
+            type: number
+            default: 1
+          - name: extraBreak
+            label: Extra Spacing Before Buttons
+            type: boolean
+            default: false
+
+  - name: achievements
+    label: Achievements
+    type: file
+    path: data/achievements.json
+    format: json
+    fields:
+      - name: items
+        label: Achievement List
+        type: object
+        list: true
+        fields:
+          - name: iconClass
+            label: FontAwesome Icon Class (e.g. fa fa-graduation-cap)
+            type: string
+            default: "fa fa-trophy"
+            required: true
+          - name: title
+            label: Achievement Title
+            type: string
+            required: true
+          - name: url
+            label: Certificate / Paper URL
+            type: string
+            default: "#"
+          - name: target
+            label: Link Target (_blank or empty)
+            type: string
+            default: "_blank"
+          - name: description
+            label: Description
+            type: text
+            required: true
