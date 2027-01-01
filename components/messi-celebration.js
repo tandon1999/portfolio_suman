@@ -1,34 +1,88 @@
 (function () {
   var CELEBRATIONS = [
     {
+      title: "WORLD CUP TROPHY HOLD",
+      subtitle: "FIFA World Cup 2022 • Lusail",
+      description:
+        "Holding the FIFA World Cup trophy aloft after leading Argentina to glory.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg?width=600",
+    },
+    {
       title: "WORLD CUP 2022",
       subtitle: "Argentina Champion",
+      description: "Lifting Argentina to World Cup glory in Qatar 2022.",
       image:
         "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel-Messi-Argentina-2022-FIFA-World-Cup.jpg?width=600",
     },
     {
       title: "ARGENTINA VS MEXICO",
       subtitle: "Qatar 2022 Celebration",
+      description: "Iconic strike and celebration during the 2022 FIFA World Cup.",
       image:
         "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_-_ARG_vs_MEX_-_FIFA_World_Cup_2022.jpg?width=600",
     },
     {
       title: "WORLD CUP 2018",
       subtitle: "Goal Celebration vs Nigeria",
+      description: "Celebrating a crucial World Cup goal in Russia 2018.",
       image:
         "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_in_2018.jpg?width=600",
     },
     {
       title: "QATAR 2022 • #10",
-      subtitle: "La Albiceleste Captain",
+      subtitle: "Pointing to the Sky",
+      description: "His signature tribute looking up to the sky.",
       image:
         "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg?width=600",
     },
     {
-      title: "FC BARCELONA • 10",
-      subtitle: "UEFA Super Cup",
+      title: "BERNABÉU SHIRT-HOLD",
+      subtitle: "El Clásico, 2017",
+      description:
+        "Holding his No. 10 jersey up to the Santiago Bernabéu crowd after a stoppage-time winner against Real Madrid.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Messi_a_la_carrera.jpg?width=600",
+    },
+    {
+      title: "CREST KISS AT BERNABÉU",
+      subtitle: "El Clásico Rivalry",
+      description:
+        "Kissing the Barcelona badge in front of Real Madrid supporters.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/RMDvsBAR_UCL_SF_1.jpg?width=600",
+    },
+    {
+      title: "2009 UCL FINAL BOOT",
+      subtitle: "Rome • Champions League",
+      description:
+        "Holding his boot aloft after scoring the header in Rome.",
       image:
         "https://commons.wikimedia.org/wiki/Special:FilePath/2015_UEFA_Super_Cup_64_crop.jpg?width=600",
+    },
+    {
+      title: "CAMP NOU OPEN-ARMS",
+      subtitle: "vs. Liverpool • Camp Nou",
+      description:
+        "Standing with arms wide open in front of the Camp Nou home crowd.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Messi_v_AS_Roma_2015.jpg?width=600",
+    },
+    {
+      title: "MSN GROUP HUDDLES",
+      subtitle: "Messi • Suárez • Neymar",
+      description:
+        "Celebrating alongside Luis Suárez and Neymar during their peak Barcelona run.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Barcelona_fans_-_Champions_league_2015_Berlin.JPG?width=600",
+    },
+    {
+      title: "THE NON-CELEBRATION",
+      subtitle: "Pure Focus • vs. Leganés",
+      description:
+        "Jogging back toward the center circle without celebrating, signaling pure focus.",
+      image:
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Lionel_Messi_WC2022.jpg?width=600",
     },
   ];
 
@@ -122,6 +176,9 @@
       '    <div class="messi-celebration-sub">' +
       item.subtitle +
       "</div>" +
+      '    <div class="messi-celebration-desc">' +
+      item.description +
+      "</div>" +
       '    <div class="messi-celebration-hint">Tap to close</div>' +
       "  </div>" +
       "</div>";
@@ -134,7 +191,7 @@
       setTimeout(function () {
         if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
       }, 300);
-    }, 3200);
+    }, 3400);
 
     overlay.addEventListener("click", function () {
       clearTimeout(timer);

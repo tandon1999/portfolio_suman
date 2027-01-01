@@ -15490,6 +15490,14 @@ nav ul li a:hover {
     margin-top: 2px;
 }
 
+.messi-celebration-desc {
+    max-width: 240px;
+    margin: 6px auto 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: rgba(248, 250, 252, 0.8);
+}
+
 @keyframes messiOverlayIn {
     from { opacity: 0; }
     to { opacity: 1; }
