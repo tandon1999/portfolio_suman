@@ -67,3 +67,20 @@ content:
             label: Description
             type: text
             required: true
+
+  - name: stats
+    label: Stats
+    type: file
+    path: data/stats.json
+    format: json
+    fields:
+      - name: inProgress
+        label: In Progress Count
+        type: number
+        default: 1
+        required: true
+      - name: experience
+        label: Experience (Years)
+        type: number
+        default: 1
+        required: true
