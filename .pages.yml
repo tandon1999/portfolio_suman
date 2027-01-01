@@ -1,3 +1,7 @@
+media:
+  input: assets/images
+  output: assets/images
+
 content:
   - name: projects
     label: Projects
@@ -83,4 +87,35 @@ content:
         label: Experience (Years)
         type: number
         default: 1
+        required: true
+
+  - name: site_assets
+    label: Site Assets
+    type: file
+    path: data/assets.json
+    format: json
+    fields:
+      - name: logo
+        label: Logo & Favicon
+        type: image
+        required: true
+      - name: profilePhoto
+        label: Home Profile Photo
+        type: image
+        required: true
+      - name: aboutPhoto
+        label: About Page Photo
+        type: image
+        required: true
+      - name: flagIcon
+        label: Country Flag Icon
+        type: image
+        required: true
+      - name: resume
+        label: Resume (PDF)
+        type: file
+        required: true
+      - name: cv
+        label: CV (PDF)
+        type: file
         required: true
