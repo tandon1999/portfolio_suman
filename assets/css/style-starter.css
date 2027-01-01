@@ -15208,14 +15208,14 @@ nav ul li a:hover {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: var(--dropdown-color);
+    background: radial-gradient(circle at 30% 30%, #2b2e33 0%, #141619 80%);
     border: 2px solid var(--border-color);
-    color: var(--heading-color);
+    color: #f4f4f6;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.14);
     z-index: 3;
 }
 
